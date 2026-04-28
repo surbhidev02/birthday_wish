@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Avadhut 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #e8a4b8;
+    --rose-deep: #c4738e;
+    --rose-light: #f5d5e0;
+    --cream: #fdf6f0;
+    --blush: #f9eae3;
+    --mauve: #b07a8c;
+    --gold: #c9a87c;
+    --gold-light: #e8d5b7;
+    --text-dark: #4a2d3a;
+    --text-mid: #7a4f5f;
+    --text-soft: #a07080;
+    --white: #fffaf8;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cream);
+    color: var(--text-dark);
+  }
+
+  /* ─── PAGES ─── */
+  .page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    overflow-y: auto;
+  }
+  .page.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ─── FLOATING PETALS BG ─── */
+  .petal-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .petal {
+    position: absolute;
+    width: 12px;
+    height: 18px;
+    background: linear-gradient(135deg, #f5d5e0, #e8a4b8);
+    border-radius: 50% 0 50% 0;
+    opacity: 0.35;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-40px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* ─── PAGE 1: LOGIN ─── */
+  #page1 {
+    background: linear-gradient(160deg, #fdf0f4 0%, #f9e8f0 40%, #f0e0ea 100%);
+  }
+  .login-card {
+    background: rgba(255,250,248,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(232,164,184,0.4);
+    border-radius: 24px;
+    padding: 52px 48px;
+    width: min(420px, 90vw);
+    text-align: center;
+    box-shadow: 0 8px 60px rgba(180,100,130,0.12);
+    position: relative;
+    z-index: 1;
+  }
+  .login-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+  .login-card h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 48px;
+    color: var(--rose-deep);
+    margin-bottom: 6px;
+  }
+  .login-card p.sub {
+    font-size: 15px;
+    color: var(--text-soft);
+    font-style: italic;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+  }
+  .field {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 7px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+  .field input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(176,122,140,0.35);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.7);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .field input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(232,164,184,0.2);
+  }
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #e8a4b8, #c4738e);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(196,115,142,0.35);
+  }
+  .login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(196,115,142,0.45); }
+  .login-btn:active { transform: translateY(0); }
+  .login-error {
+    color: #c4738e;
+    font-size: 14px;
+    margin-top: 12px;
+    min-height: 20px;
+    font-style: italic;
+  }
+
+  /* ─── PAGE 2: QUIZ ─── */
+  #page2 {
+    background: linear-gradient(160deg, #fef5f0 0%, #fceaf0 50%, #f5e0ee 100%);
+    padding: 40px 20px;
+    align-items: flex-start;
+  }
+  .quiz-wrap {
+    width: min(640px, 96vw);
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .quiz-header h2 {
+    font-family: 'Sacramento', cursive;
+    font-size: 52px;
+    color: var(--rose-deep);
+    line-height: 1.1;
+  }
+  .quiz-header p {
+    color: var(--text-soft);
+    font-size: 16px;
+    font-style: italic;
+    margin-top: 8px;
+  }
+  .lives-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .heart-life { font-size: 26px; transition: opacity 0.4s; }
+  .heart-life.lost { opacity: 0.25; filter: grayscale(1); }
+
+  .q-card {
+    background: rgba(255,250,248,0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(232,164,184,0.35);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 4px 40px rgba(180,100,130,0.1);
+    display: none;
+  }
+  .q-card.current { display: block; animation: fadeUp 0.5s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .q-num {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--text-dark);
+    line-height: 1.45;
+    margin-bottom: 28px;
+  }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .opt-btn {
+    padding: 14px 20px;
+    border: 1.5px solid rgba(176,122,140,0.3);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.6);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .opt-btn:hover:not(:disabled) { background: rgba(232,164,184,0.15); border-color: var(--rose); transform: translateX(4px); }
+  .opt-btn.correct { background: #e8f5e9; border-color: #81c784; color: #2e7d32; }
+  .opt-btn.wrong { background: #fce4ec; border-color: #e57373; color: #c62828; }
+  .opt-btn:disabled { cursor: default; }
+
+  /* Angry emoji */
+  .angry-wrap {
+    text-align: center;
+    margin-top: 20px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .angry-emoji {
+    display: inline-block;
+    font-size: 40px;
+    opacity: 0;
+    transition: font-size 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+  }
+  .angry-emoji.show { opacity: 1; }
+
+  .q-feedback {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text-soft);
+    min-height: 24px;
+  }
+  .next-q-btn {
+    display: none;
+    margin: 20px auto 0;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #e8a4b8, #c4738e);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 16px rgba(196,115,142,0.3);
+  }
+  .next-q-btn:hover { transform: translateY(-2px); }
+  .progress-bar {
+    height: 4px;
+    background: rgba(232,164,184,0.2);
+    border-radius: 4px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e8a4b8, #c4738e);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  /* ─── PAGE 3: LETTER ─── */
+  #page3 {
+    background: linear-gradient(160deg, #fef8f5 0%, #fdf0f6 50%, #f8e8f4 100%);
+    padding: 60px 20px;
+    align-items: flex-start;
+  }
+  .letter-wrap {
+    width: min(680px, 96vw);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .letter-card {
+    background: rgba(255,252,250,0.9);
+    border: 1px solid rgba(232,164,184,0.35);
+    border-radius: 24px;
+    padding: 52px 52px 44px;
+    box-shadow: 0 8px 60px rgba(180,100,130,0.1);
+  }
+  .letter-top {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .letter-top .ornament { font-size: 28px; letter-spacing: 8px; color: var(--rose); }
+  .letter-top h2 {
+    font-family: 'Sacramento', cursive;
+    font-size: 56px;
+    color: var(--rose-deep);
+    margin: 8px 0 4px;
+  }
+  .letter-top p { color: var(--text-soft); font-style: italic; font-size: 15px; }
+  .letter-divider {
+    border: none;
+    border-top: 1px solid rgba(232,164,184,0.4);
+    margin: 28px 0;
+  }
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.85;
+    color: var(--text-dark);
+    font-weight: 300;
+  }
+  .letter-body p { margin-bottom: 20px; }
+  .letter-signature {
+    margin-top: 36px;
+    text-align: right;
+  }
+  .letter-signature .sig-label {
+    font-size: 14px;
+    color: var(--text-soft);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .letter-signature .sig-name {
+    font-family: 'Sacramento', cursive;
+    font-size: 46px;
+    color: var(--rose-deep);
+  }
+  .letter-btn-wrap {
+    text-align: center;
+    margin-top: 44px;
+  }
+  .letter-btn {
+    padding: 16px 44px;
+    background: linear-gradient(135deg, #e8a4b8, #c4738e);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(196,115,142,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .letter-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 36px rgba(196,115,142,0.5); }
+
+  /* ─── PAGE 4: FINAL ─── */
+  #page4 {
+    background: linear-gradient(135deg, #fde8f0 0%, #f9d0e4 20%, #f5c0da 40%, #edd5f0 60%, #ddc8f5 80%, #ccd0f8 100%);
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+  }
+  .final-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+  }
+  .final-top-emoji { font-size: 52px; animation: float 3s ease-in-out infinite; margin-bottom: 20px; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .final-content h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(52px, 10vw, 88px);
+    color: #8b3a62;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 20px rgba(200,100,150,0.25);
+  }
+  .final-name {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(38px, 7vw, 64px);
+    color: #6a4a9e;
+    margin-bottom: 32px;
+  }
+  .final-poem {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #6b3a55;
+    font-style: italic;
+    line-height: 2;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+  .final-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 32px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat { 0%,100%{transform:scale(1)} 14%{transform:scale(1.15)} 28%{transform:scale(1)} 42%{transform:scale(1.1)} }
+
+  /* stars in page4 */
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:0.15} 50%{opacity:0.9} }
+
+  /* confetti burst */
+  .confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ─── TRANSITION OVERLAY ─── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(253,240,244,0);
+    pointer-events: none;
+    z-index: 100;
+    transition: background 0.5s;
+  }
+  .overlay.flash { background: rgba(253,240,244,0.8); }
+
+  @media (max-width: 500px) {
+    .login-card { padding: 36px 24px; }
+    .q-card { padding: 28px 20px; }
+    .letter-card { padding: 32px 24px; }
+    .quiz-header h2 { font-size: 38px; }
+    .letter-top h2 { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petal-bg" id="petalBg"></div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ═══════════════ PAGE 1: LOGIN ═══════════════ -->
+<div class="page active" id="page1">
+  <div class="login-card">
+    <div class="login-icon">🌸</div>
+    <h1>Welcome, Love</h1>
+    <p class="sub">a little something just for you…</p>
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="usernameIn" placeholder="enter your name…" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="passIn" placeholder="our little secret…">
+    </div>
+    <button class="login-btn" onclick="doLogin()">Open My Gift 🎁</button>
+    <div class="login-error" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 2: QUIZ ═══════════════ -->
+<div class="page" id="page2">
+  <div class="quiz-wrap">
+    <div class="quiz-header">
+      <h2>Let's Play Some Games</h2>
+      <p>on your birthday, my love ✨</p>
+    </div>
+    <div class="lives-row" id="livesRow">
+      <span class="heart-life" id="h1">❤️</span>
+      <span class="heart-life" id="h2">❤️</span>
+      <span class="heart-life" id="h3">❤️</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+    <!-- Q1 -->
+    <div class="q-card current" id="q0">
+      <p class="q-num">Question 1 of 6</p>
+      <p class="q-text">What is our anniversary date?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="answer(this,0,false)">20-03-2025</button>
+        <button class="opt-btn" onclick="answer(this,0,true)">01-03-2025</button>
+        <button class="opt-btn" onclick="answer(this,0,false)">28-02-2025</button>
+      </div>
+      <div class="angry-wrap"><span class="angry-emoji" id="ae0">😠</span></div>
+      <div class="q-feedback" id="fb0"></div>
+      <button class="next-q-btn" id="nxt0" onclick="nextQ(1)">Next Question →</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" id="q1">
+      <p class="q-num">Question 2 of 6</p>
+      <p class="q-text">What makes me angry?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="answer(this,1,false)">When you irritate me</button>
+        <button class="opt-btn" onclick="answer(this,1,false)">When you don't reply to me</button>
+        <button class="opt-btn" onclick="answer(this,1,false)">When you don't come to meet me</button>
+        <button class="opt-btn" onclick="answer(this,1,true)">All of the above</button>
+      </div>
+      <div class="angry-wrap"><span class="angry-emoji" id="ae1">😠</span></div>
+      <div class="q-feedback" id="fb1"></div>
+      <button class="next-q-btn" id="nxt1" onclick="nextQ(2)">Next Question →</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" id="q2">
+      <p class="q-num">Question 3 of 6</p>
+      <p class="q-text">What is my favourite food?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="answer(this,2,true)">Panipuri</button>
+        <button class="opt-btn" onclick="answer(this,2,false)">Pizza</button>
+        <button class="opt-btn" onclick="answer(this,2,false)">Momo</button>
+        <button class="opt-btn" onclick="answer(this,2,false)">Pavbhaji</button>
+      </div>
+      <div class="angry-wrap"><span class="angry-emoji" id="ae2">😠</span></div>
+      <div class="q-feedback" id="fb2"></div>
+      <button class="next-q-btn" id="nxt2" onclick="nextQ(3)">Next Question →</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" id="q3">
+      <p class="q-num">Question 4 of 6</p>
+      <p class="q-text">Where did we go on our very first trip together?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="answer(this,3,false)">Uran</button>
+        <button class="opt-btn" onclick="answer(this,3,false)">Manali</button>
+        <button class="opt-btn" onclick="answer(this,3,true)">Nashik</button>
+      </div>
+      <div class="angry-wrap"><span class="angry-emoji" id="ae3">😠</span></div>
+      <div class="q-feedback" id="fb3"></div>
+      <button class="next-q-btn" id="nxt3" onclick="nextQ(4)">Next Question →</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" id="q4">
+      <p class="q-num">Question 5 of 6</p>
+      <p class="q-text">Which is our comfort food?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="answer(this,4,true)">Chole Puri</button>
+        <button class="opt-btn" onclick="answer(this,4,false)">Pavbhaji</button>
+        <button class="opt-btn" onclick="answer(this,4,false)">Dal Rice</button>
+      </div>
+      <div class="angry-wrap"><span class="angry-emoji" id="ae4">😠</span></div>
+      <div class="q-feedback" id="fb4"></div>
+      <button class="next-q-btn" id="nxt4" onclick="nextQ(5)">Next Question →</button>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" id="q5">
+      <p class="q-num">Question 6 of 6</p>
+      <p class="q-text">Which song did you sing on our Manali trip?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="answer(this,5,false)">Tik Tik Vajate</button>
+        <button class="opt-btn" onclick="answer(this,5,false)">Meri College Ki Ladki</button>
+        <button class="opt-btn" onclick="answer(this,5,true)">Mere Sapno Ki Rani</button>
+      </div>
+      <div class="angry-wrap"><span class="angry-emoji" id="ae5">😠</span></div>
+      <div class="q-feedback" id="fb5"></div>
+      <button class="next-q-btn" id="nxt5" onclick="goPage(3)">Read My Letter</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 3: LETTER ═══════════════ -->
+<div class="page" id="page3">
+  <div class="letter-wrap">
+    <div class="letter-card">
+      <div class="letter-top">
+        <div class="ornament">✦ ✦ ✦</div>
+        <h2>From My Heart</h2>
+        <p>— a letter written just for you —</p>
+      </div>
+      <hr class="letter-divider">
+      <div class="letter-body">
+        <p>Happiest birthday, love of my life…</p>
+        <p>I am so, so grateful to have you in my life. The day I fell for you is the best day in my life.</p>
+        <p>I know you are not that person who expresses his feelings to anyone easily — but I know you changed yourself for me, and I appreciate that change and every single one of your efforts.</p>
+        <p>You are the one who makes me feel truly alive. I see the happiest version of myself when I'm with you. Thank you so much for being there when I needed you the most.</p>
+        <p>From <em>"not just go with the flow"</em> to <em>"I can't live without you"</em> — we came so far, you know? You make my life exactly the way I always wanted it to be.</p>
+        <p>I am not able to express my feelings the way I want to, but at the end… I just want to say —</p>
+        <p style="font-family:'Sacramento',cursive; font-size:32px; color:var(--rose-deep); text-align:center; margin: 8px 0;">I love youuu 🌹</p>
+      </div>
+      <div class="letter-signature">
+        <div class="sig-label">forever yours,</div>
+        <div class="sig-name">your Surbhi</div>
+      </div>
+      <div class="letter-btn-wrap">
+        <button class="letter-btn" onclick="goPage(4)">I Love You</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 4: FINAL ═══════════════ -->
+<div class="page" id="page4">
+  <div class="final-content">
+    <div class="final-top-emoji">🎂</div>
+    <h1>Happiest Birthday</h1>
+    <div class="final-name">Avadhut</div>
+    <div class="final-poem">
+      If I had to choose between breathing<br>
+      and loving you — I would use my last breath<br>
+      to say <em>I love you.</em><br><br>
+      You are not just my person —<br>
+      you are my home, my chaos, my calm,<br>
+      my favourite notification,<br>
+      and my most beautiful accident.
+    </div>
+    <div class="final-hearts">🌸 ❤️ 🌸</div>
+  </div>
+</div>
+
+<script>
+// ── PETALS ──
+(function() {
+  const bg = document.getElementById('petalBg');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay = (-Math.random() * 18) + 's';
+    p.style.transform = `rotate(${Math.random()*360}deg)`;
+    p.style.opacity = 0.2 + Math.random() * 0.25;
+    const s = 8 + Math.random() * 12;
+    p.style.width = s + 'px';
+    p.style.height = (s * 1.5) + 'px';
+    bg.appendChild(p);
+  }
+})();
+
+// ── LOGIN ──
+function doLogin() {
+  const u = document.getElementById('usernameIn').value.trim().toLowerCase();
+  const p = document.getElementById('passIn').value.trim();
+  const err = document.getElementById('loginErr');
+  if (u === 'avadhut' && p === '0229') {
+    err.textContent = '';
+    goPage(2);
+  } else {
+    err.textContent = 'Hmm… try again, my love 🌸';
+    document.getElementById('passIn').value = '';
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('page1').classList.contains('active')) doLogin();
+});
+
+// ── PAGE TRANSITIONS ──
+function goPage(n) {
+  const ov = document.getElementById('overlay');
+  ov.classList.add('flash');
+  setTimeout(() => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    window.scrollTo(0,0);
+    ov.classList.remove('flash');
+    if (n === 4) launchFinal();
+  }, 400);
+}
+
+// ── QUIZ ──
+const lives = [true, true, true]; // 3 chances per question
+const wrongCounts = [0, 0, 0, 0, 0, 0];
+const angrySizes = [40, 60, 90]; // grows with each wrong attempt
+
+function answer(btn, qIdx, isCorrect) {
+  const btns = btn.parentElement.querySelectorAll('.opt-btn');
+  const angry = document.getElementById('ae' + qIdx);
+  const fb = document.getElementById('fb' + qIdx);
+  const nxt = document.getElementById('nxt' + qIdx);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    btns.forEach(b => b.disabled = true);
+    fb.textContent = '✨ Yay! You know me so well!';
+    fb.style.color = '#4caf50';
+    angry.style.opacity = '0';
+    nxt.style.display = 'block';
+    updateProgress(qIdx + 1);
+  } else {
+    wrongCounts[qIdx]++;
+    btn.classList.add('wrong');
+    btn.disabled = true;
+
+    // angry emoji grows
+    angry.classList.add('show');
+    const size = angrySizes[Math.min(wrongCounts[qIdx] - 1, 2)];
+    angry.style.fontSize = size + 'px';
+
+    const remaining = 3 - wrongCounts[qIdx];
+    if (remaining <= 0) {
+      // no more chances — disable all, force correct answer highlight
+      btns.forEach(b => {
+        b.disabled = true;
+        if (b.getAttribute('onclick').includes('true')) b.classList.add('correct');
+      });
+      fb.textContent = 'Aww… the correct answer is highlighted! 🥺';
+      fb.style.color = 'var(--rose-deep)';
+      nxt.style.display = 'block';
+      updateProgress(qIdx + 1);
+      angry.style.fontSize = '100px';
+    } else {
+      fb.textContent = `Hmm, not quite… ${remaining} chance${remaining > 1 ? 's' : ''} left! 💭`;
+      fb.style.color = 'var(--mauve)';
+    }
+  }
+}
+
+function updateProgress(done) {
+  document.getElementById('progressFill').style.width = (done / 6 * 100) + '%';
+}
+
+function nextQ(next) {
+  document.querySelector('.q-card.current').classList.remove('current');
+  document.getElementById('q' + next).classList.add('current');
+}
+
+// ── FINAL PAGE ──
+function launchFinal() {
+  // stars
+  const p4 = document.getElementById('page4');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDuration = (1.5 + Math.random() * 3) + 's';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    const sz = 1 + Math.random() * 2.5;
+    s.style.width = sz + 'px';
+    s.style.height = sz + 'px';
+    s.style.background = '#c4738e';
+    s.style.opacity = 0.2 + Math.random() * 0.4;
+    p4.appendChild(s);
+  }
+  // confetti burst
+  const colors = ['#f5d5e0','#e8a4b8','#c4738e','#c9a87c','#fdf6f0','#b07a8c'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = (20 + Math.random() * 60) + '%';
+    c.style.top = '-10px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+    c.style.animationDelay = (Math.random() * 2) + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    p4.appendChild(c);
+  }
+}
+</script>
+</body>
+</html>
